@@ -4,10 +4,14 @@ matrix:
   os: [win]
   methods: ['tests/test_4.spec.js','tests/test_3.spec.js','tests/test_2.spec.js','tests/test_1.spec.js']
 runson: ${matrix.os}
+runtime:
+  - language: node
+    version: "22"
+
 pre:
   - npm install
   - npx playwright install
-cacheKey: '{{ checksum "package-lock.json" }}'
+cacheKey: 'win-{{ checksum "package-lock.json" }}'
 cacheDirectories:
   - node_modules
 testSuites:
