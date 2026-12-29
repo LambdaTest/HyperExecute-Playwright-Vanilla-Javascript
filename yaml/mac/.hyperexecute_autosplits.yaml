@@ -8,10 +8,14 @@ autosplit: true
 retryOnFailure: false
 maxRetries: 1
 concurrency: 2
+runtime:
+  - language: node
+    version: "22"
+
 pre:
   - npm install
   - npx playwright install
-cacheKey: '{{ checksum "package-lock.json" }}'
+cacheKey: 'mac-{{ checksum "package-lock.json" }}'
 cacheDirectories:
   - node_modules
 testDiscovery:
