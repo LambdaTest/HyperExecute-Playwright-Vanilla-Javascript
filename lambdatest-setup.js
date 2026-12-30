@@ -14,7 +14,8 @@ const capabilities = {
     'accessKey': process.env.LT_ACCESS_KEY,
     // 'network': true,
     'video': true,
-    'console': true
+    'console': true,
+    'playwrightClientVersion': require('playwright/package.json').version
   }
 }
 
