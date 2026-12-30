@@ -9,7 +9,7 @@ test.describe('PlayWright Vanilla JS - 4', () => {
     await expect(page.locator('text=Get Started').first()).toHaveAttribute('href', '/docs/intro');
     await page.click('text=Get Started');
     await expect(page.locator('text=Installation').first()).toBeVisible();
-    const sidebar = page.locator('.theme-doc-sidebar-menu');
+    const sidebar = page.getByRole('navigation', { name: 'Docs sidebar' });
     const links = [
       ['Writing tests', /\/docs\/writing-tests$/],
       ['Running and debugging tests', /\/docs\/running-tests$/],
